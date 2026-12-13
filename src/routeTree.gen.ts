@@ -15,6 +15,7 @@ import { Route as QrCodeRouteImport } from './routes/qr-code'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as GalleryRouteImport } from './routes/gallery'
+import { Route as ExhibitionRegistrationRouteImport } from './routes/exhibition-registration'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BussinessCardRouteImport } from './routes/bussiness-card'
 import { Route as BusinessProfileRouteImport } from './routes/business-profile'
@@ -58,6 +59,11 @@ const ProductsRoute = ProductsRouteImport.update({
 const GalleryRoute = GalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExhibitionRegistrationRoute = ExhibitionRegistrationRouteImport.update({
+  id: '/exhibition-registration',
+  path: '/exhibition-registration',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/business-profile': typeof BusinessProfileRoute
   '/bussiness-card': typeof BussinessCardRoute
   '/contact': typeof ContactRoute
+  '/exhibition-registration': typeof ExhibitionRegistrationRoute
   '/gallery': typeof GalleryRoute
   '/products': typeof ProductsRouteWithChildren
   '/projects': typeof ProjectsRoute
@@ -160,6 +167,7 @@ export interface FileRoutesByTo {
   '/business-profile': typeof BusinessProfileRoute
   '/bussiness-card': typeof BussinessCardRoute
   '/contact': typeof ContactRoute
+  '/exhibition-registration': typeof ExhibitionRegistrationRoute
   '/gallery': typeof GalleryRoute
   '/projects': typeof ProjectsRoute
   '/qr-code': typeof QrCodeRoute
@@ -182,6 +190,7 @@ export interface FileRoutesById {
   '/business-profile': typeof BusinessProfileRoute
   '/bussiness-card': typeof BussinessCardRoute
   '/contact': typeof ContactRoute
+  '/exhibition-registration': typeof ExhibitionRegistrationRoute
   '/gallery': typeof GalleryRoute
   '/products': typeof ProductsRouteWithChildren
   '/projects': typeof ProjectsRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/business-profile'
     | '/bussiness-card'
     | '/contact'
+    | '/exhibition-registration'
     | '/gallery'
     | '/products'
     | '/projects'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/business-profile'
     | '/bussiness-card'
     | '/contact'
+    | '/exhibition-registration'
     | '/gallery'
     | '/projects'
     | '/qr-code'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/business-profile'
     | '/bussiness-card'
     | '/contact'
+    | '/exhibition-registration'
     | '/gallery'
     | '/products'
     | '/projects'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   BusinessProfileRoute: typeof BusinessProfileRoute
   BussinessCardRoute: typeof BussinessCardRoute
   ContactRoute: typeof ContactRoute
+  ExhibitionRegistrationRoute: typeof ExhibitionRegistrationRoute
   GalleryRoute: typeof GalleryRoute
   ProductsRoute: typeof ProductsRouteWithChildren
   ProjectsRoute: typeof ProjectsRoute
@@ -324,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/gallery'
       fullPath: '/gallery'
       preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exhibition-registration': {
+      id: '/exhibition-registration'
+      path: '/exhibition-registration'
+      fullPath: '/exhibition-registration'
+      preLoaderRoute: typeof ExhibitionRegistrationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -461,6 +481,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessProfileRoute: BusinessProfileRoute,
   BussinessCardRoute: BussinessCardRoute,
   ContactRoute: ContactRoute,
+  ExhibitionRegistrationRoute: ExhibitionRegistrationRoute,
   GalleryRoute: GalleryRoute,
   ProductsRoute: ProductsRouteWithChildren,
   ProjectsRoute: ProjectsRoute,

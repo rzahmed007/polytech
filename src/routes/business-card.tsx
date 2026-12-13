@@ -1,14 +1,25 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { MotionConfig } from "framer-motion";
+import { BusinessCardPage } from "@/features/qr-portal/pages/BusinessCardPage";
 
 export const Route = createFileRoute("/business-card")({
-  component: RedirectToBussinessCard,
+  head: () => ({
+    meta: [
+      { title: "Digital Business Card — Qlumix" },
+      {
+        name: "description",
+        content:
+          "Official Qlumix digital business card for Mohsin Memon. Download vCard, PDF card, or connect directly with our team.",
+      },
+    ],
+  }),
+  component: BusinessCardRoute,
 });
 
-function RedirectToBussinessCard() {
-  const navigate = useNavigate();
-  useEffect(() => {
-    navigate({ to: "/bussiness-card", replace: true });
-  }, [navigate]);
-  return null;
+function BusinessCardRoute() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BusinessCardPage />
+    </MotionConfig>
+  );
 }
