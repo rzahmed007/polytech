@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Linkedin, Twitter, Youtube, Instagram } from "lucide-react";
 import { toast } from "sonner";
-import logo from "/Assets/logo_transparent_blue.png";
+import logoDark from "/Assets/qlumix-logo-dark.svg";
+import logoLight from "/Assets/qlumix-logo-light.svg";
 import { CONTACT, whatsappUrl, mapUrl } from "@/data/site";
 import { useCurrentSiteName } from "@/lib/site-config";
 
@@ -20,16 +21,22 @@ export function Footer() {
         <div className="md:col-span-1">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src={logo}
+              src={logoDark}
               alt={siteName}
-              width={38}
+              width={102}
               height={38}
               loading="lazy"
-              className="h-9 w-9 object-contain"
+              className="h-9 w-auto object-contain dark:hidden"
             />
-            <span suppressHydrationWarning className="font-display text-lg font-bold">
-              {siteName}
-            </span>
+            <img
+              src={logoLight}
+              alt={siteName}
+              width={102}
+              height={38}
+              loading="lazy"
+              className="hidden h-9 w-auto object-contain dark:block"
+            />
+            <span className="sr-only">{siteName}</span>
           </Link>
           <p className="mt-4 text-sm text-muted-foreground">
             Premium PPHP, PPCP and custom polypropylene compounds engineered from recycled polymers

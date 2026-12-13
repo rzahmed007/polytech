@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import logo from "/Assets/logo_transparent_blue.png";
+import logoDark from "/Assets/qlumix-logo-dark.svg";
+import logoLight from "/Assets/qlumix-logo-light.svg";
 import { useLead } from "@/lib/lead-context";
 import { useCurrentSiteName } from "@/lib/site-config";
 
@@ -54,18 +55,20 @@ export function Navbar() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-8">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src={logo}
+              src={logoDark}
               alt={siteName}
-              width={38}
+              width={102}
               height={38}
-              className="h-9 w-9 object-contain"
+              className="h-9 w-auto object-contain dark:hidden"
             />
-            <span
-              suppressHydrationWarning
-              className="font-display text-lg font-bold tracking-tight"
-            >
-              {siteName}
-            </span>
+            <img
+              src={logoLight}
+              alt={siteName}
+              width={102}
+              height={38}
+              className="hidden h-9 w-auto object-contain dark:block"
+            />
+            <span className="sr-only">{siteName}</span>
           </Link>
 
           <div className="hidden items-center gap-1 lg:flex">

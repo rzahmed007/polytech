@@ -29,7 +29,7 @@ export const DOMAIN_TO_BRAND: Record<string, string> = {
   "qlumix.in": "Qlumix",
 };
 
-export const DEFAULT_SITE_NAME = "Kohinoor Polytech";
+export const DEFAULT_SITE_NAME = "Qlumix";
 export const DEFAULT_DOMAIN = "kohinoorpolytech.com";
 
 /**
