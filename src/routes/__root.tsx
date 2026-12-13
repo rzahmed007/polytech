@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -38,11 +39,12 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    const normalizedError = error instanceof Error ? error : new Error(String(error));
+    reportLovableError(normalizedError, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
   return (
@@ -100,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap",
         },
       ],
     };
@@ -125,9 +127,18 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const QR_PORTAL_PATHS = new Set([
+  "/qr-code",
+  "/business-card",
+  "/bussiness-card",
+  "/exhibition-registration",
+]);
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const siteName = useCurrentSiteName();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isQrPortal = QR_PORTAL_PATHS.has(pathname);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -158,12 +169,12 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LeadProvider>
         <GoogleAnalytics />
-        <Navbar />
-        <main className="min-h-screen pt-16">
+        {!isQrPortal && <Navbar />}
+        <main className={isQrPortal ? "min-h-screen" : "min-h-screen pt-16"}>
           <Outlet />
         </main>
-        <Footer />
-        <LeadDialog />
+        {!isQrPortal && <Footer />}
+        {!isQrPortal && <LeadDialog />}
         <Toaster position="top-center" richColors />
       </LeadProvider>
     </QueryClientProvider>

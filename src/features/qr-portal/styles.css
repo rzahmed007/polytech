@@ -1,0 +1,73 @@
+/* Scoped styles and tokens for the Qlumix QR Customer Portal */
+
+@theme inline {
+  --color-qr-navy-deep: #102B4C;
+  --color-qr-navy-dark: #0A1D33;
+  --color-qr-blue-primary: #164B78;
+  --color-qr-blue-secondary: #286B9A;
+  --color-qr-blue-steel: #6D91AD;
+  --color-qr-pure-white: #FFFFFF;
+  --color-qr-off-white: #F7F9FC;
+  --color-qr-light-gray: #EDF1F5;
+  --color-qr-border-gray: #DCE3EA;
+  --color-qr-muted-text: #718096;
+  --color-qr-primary-text: #182B3D;
+  --color-qr-sustainable-green: #3A9D78;
+  --color-qr-soft-green: #E9F5EF;
+  --color-qr-blue-highlight: #EAF2F9;
+
+  --font-qr-display: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-qr-accent: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-qr-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.qr-portal-root {
+  font-family: var(--font-qr-sans);
+  color: #182B3D;
+  background-color: #FFFFFF;
+  min-height: 100dvh;
+  overflow-x: clip;
+  color-scheme: light;
+  -webkit-tap-highlight-color: rgba(22, 75, 120, 0.12);
+}
+
+.qr-portal-root h1,
+.qr-portal-root h2,
+.qr-portal-root h3,
+.qr-portal-root h4 {
+  font-family: var(--font-qr-display);
+  letter-spacing: -0.02em;
+}
+
+@keyframes polymer-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes polymer-pulse-soft {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-polymer-float {
+  animation: polymer-float 9s ease-in-out infinite;
+}
+
+.animate-polymer-pulse {
+  animation: polymer-pulse-soft 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-polymer-float,
+  .animate-polymer-pulse {
+    animation: none !important;
+  }
+}

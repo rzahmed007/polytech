@@ -165,12 +165,7 @@ function AdminMasterPage() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
             >
-              <QRManagementSection
-                placements={placements}
-                onSavePlacement={savePlacement}
-                onToggleActive={togglePlacementActive}
-                onDeletePlacement={deletePlacement}
-              />
+              <QRManagementSection />
             </motion.div>
           )}
 

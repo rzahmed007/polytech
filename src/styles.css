@@ -261,3 +261,5 @@
     box-shadow: 0 24px 60px -24px color-mix(in oklab, var(--brand) 40%, transparent);
   }
 }
+
+@import "./features/qr-portal/styles.css";
