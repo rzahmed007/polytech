@@ -31,7 +31,7 @@ function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const redirectTo = search.redirect || "/admin/qr-code";
+  const redirectTo = search.redirect || "/bussiness-card";
 
   // If already logged in, redirect immediately to target route
   useEffect(() => {
