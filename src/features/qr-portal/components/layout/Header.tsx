@@ -34,9 +34,9 @@ export function Header({
           ) : null}
 
           <Link
-            to={SITE_CONFIG.routes.home}
+            to="/"
             className="group flex min-h-[44px] min-w-0 items-center gap-3 rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164B78] focus-visible:ring-offset-2"
-            aria-label={`${BUSINESS_PROFILE.companyName} Home`}
+            aria-label={`${BUSINESS_PROFILE.companyName} Main Website`}
           >
             <motion.img
               initial={prefersReduced ? false : { opacity: 0 }}
