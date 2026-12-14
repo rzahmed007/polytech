@@ -157,11 +157,6 @@ export async function generateBusinessCardPDF(
       url: `tel:${profile.phonePrimary.replace(/[^\d+]/g, "")}`,
     },
     {
-      label: "Secondary Phone",
-      value: profile.phoneSecondary,
-      url: `tel:${profile.phoneSecondary.replace(/[^\d+]/g, "")}`,
-    },
-    {
       label: "WhatsApp",
       value: profile.whatsapp,
       url: `https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`,

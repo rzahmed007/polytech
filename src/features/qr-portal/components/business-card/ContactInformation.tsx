@@ -19,18 +19,6 @@ export function ContactInformation({ showSecondaryPhone = true }: ContactInforma
       external: false,
       actionLabel: "Call",
     },
-    ...(showSecondaryPhone
-      ? [
-          {
-            label: "Secondary Phone",
-            value: BUSINESS_PROFILE.phoneSecondary,
-            href: toTelHref(BUSINESS_PROFILE.phoneSecondary),
-            icon: Phone,
-            external: false,
-            actionLabel: "Call",
-          },
-        ]
-      : []),
     {
       label: "WhatsApp",
       value: BUSINESS_PROFILE.whatsapp,

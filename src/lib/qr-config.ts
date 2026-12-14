@@ -89,7 +89,7 @@ export const DEFAULT_PROFILE: BusinessProfile = {
   contactPerson: "Mohsin Memon",
   designation: "Founder & CEO",
   phone: "+91 9033118051",
-  phoneSecondary: "+91 8675278692",
+  phoneSecondary: "",
   whatsapp: "+91 9033118051",
   email: "info@qlumix.com",
   website: "https://qlumix.com/",
